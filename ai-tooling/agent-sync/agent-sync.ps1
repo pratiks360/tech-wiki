@@ -80,7 +80,8 @@ function Get-DirHash($dir){   # line-ending-insensitive for text files
   foreach($f in (Get-SkillFiles $dir | Sort-Object FullName)){
     $rel=$f.FullName.Substring($dir.Length).TrimStart('\').Replace('\','/')
     $b=[IO.File]::ReadAllBytes($f.FullName)
-    if($b -notcontains 0){ $b = [byte[]]($b | ? { $_ -ne 13 }) }
+    # strip CR in one string op (Latin-1 maps bytes 1:1); a per-byte pipeline takes minutes on large skills
+    if([Array]::IndexOf($b,[byte]0) -lt 0){ $l=[Text.Encoding]::GetEncoding(28591); $b=$l.GetBytes($l.GetString($b).Replace("`r","")) }
     [void]$sb.Append($rel).Append(':').Append([BitConverter]::ToString($sha.ComputeHash($b))).Append(';')
   }
   return [BitConverter]::ToString($sha.ComputeHash([Text.Encoding]::UTF8.GetBytes($sb.ToString())))
