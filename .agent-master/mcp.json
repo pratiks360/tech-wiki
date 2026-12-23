@@ -43,6 +43,13 @@
 
                               }
                   },
+    "flightclaw":  {
+                       "type":  "remote",
+                       "url":  "https://mcp.flightclaw.com/mcp",
+                       "headers":  {
+
+                                   }
+                   },
     "playwright":  {
                        "type":  "local",
                        "command":  [
