@@ -62,6 +62,7 @@ Typical flow: add a skill or MCP server on machine A, run **Sync** (it lands in 
 
 ## 🧠 4. Rules
 
+- `Sync` and `Push` regenerate the **Skills and Agents** catalog in the root [README](../README.md).
 - **Nothing is deleted**, ever. To remove an item everywhere, delete it from `.agent-master/` in git *and* from each machine by hand, otherwise Sync re-adds it.
 - Same name, different content = **conflict**. It is listed and left alone until you choose `-Prefer Local` or `-Prefer Repo`.
 - MCP servers are installed into **both** tools: Claude via `claude mcp add-json -s user`, OpenCode by editing `opencode.jsonc` (a `.bak` is saved; comments in that file are not preserved).
