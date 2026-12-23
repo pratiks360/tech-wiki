@@ -1,0 +1,2 @@
+# Skills made by me (one folder name per line). Everything else is shown as downloaded.
+server-inventory
